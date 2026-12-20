@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aaruhi AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10101c;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app {
+  width: 95%;
+  max-width: 450px;
+  height: 85vh;
+  background: #1b1b2b;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #393950;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  background: #292944;
+  font-size: 22px;
+  font-weight: bold;
+  color: #c8a8ff;
+}
+
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+.message {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  max-width: 85%;
+  line-height: 1.5;
+}
+
+.bot {
+  background: #30304b;
+  margin-right: auto;
+}
+
+.user {
+  background: #6745b5;
+  margin-left: auto;
+}
+
+.input-area {
+  display: flex;
+  padding: 12px;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+}
+
+button {
+  border: none;
+  background: #9065e9;
+  color: white;
+  padding: 12px 17px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <header>✨ Aaruhi AI</header>
+
+  <div id="chat">
+    <div class="message bot">
+      नमस्ते! ❤️ मैं आरुही हूँ।
+      बताइए, मैं आपकी क्या मदद कर सकती हूँ?
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input id="userInput"
+      type="text"
+      placeholder="कुछ लिखिए...">
+
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const chat = document.getElementById("chat");
+
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  chat.innerHTML += `
+    <div class="message user">${message}</div>
+  `;
+
+  input.value = "";
+
+  setTimeout(() => {
+    chat.innerHTML += `
+      <div class="message bot">
+        मैं आरुही हूँ ❤️
+        अभी मेरा AI दिमाग तैयार हो रहा है!
+      </div>
+    `;
+
+    chat.scrollTop = chat.scrollHeight;
+  }, 600);
+
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
