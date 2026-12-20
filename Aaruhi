@@ -13,133 +13,355 @@
 
 body {
   margin: 0;
+  background: #080808;
+  color: #f5d58a;
   font-family: Arial, sans-serif;
-  background: #10101c;
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-}
-
-.app {
-  width: 95%;
-  max-width: 450px;
-  height: 85vh;
-  background: #1b1b2b;
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid #393950;
 }
 
 header {
   padding: 20px;
   text-align: center;
-  background: #292944;
-  font-size: 22px;
-  font-weight: bold;
-  color: #c8a8ff;
+  border-bottom: 1px solid #8c682b;
 }
 
-#chat {
-  flex: 1;
-  overflow-y: auto;
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 3px;
+  color: #e8bd63;
+}
+
+header p {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.avatar-area {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 800px;
+}
+
+.avatar {
+  width: 150px;
+  height: 190px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: float 3s ease-in-out infinite;
+}
+
+.hair {
+  position: absolute;
+  width: 150px;
+  height: 170px;
+  background: #21140f;
+  border-radius: 48% 48% 38% 38%;
+  box-shadow: 0 0 25px #b58a3b;
+}
+
+.face {
+  position: absolute;
+  width: 115px;
+  height: 145px;
+  background: linear-gradient(120deg,#f5c9a5,#c98e70);
+  border-radius: 48% 48% 45% 45%;
+  top: 25px;
+  left: 18px;
+  box-shadow: inset -8px -5px 15px #9d6553;
+}
+
+.eye {
+  position: absolute;
+  top: 65px;
+  width: 12px;
+  height: 7px;
+  background: #24130e;
+  border-radius: 50%;
+}
+
+.eye.left { left: 27px; }
+.eye.right { right: 27px; }
+
+.nose {
+  position: absolute;
+  top: 78px;
+  left: 54px;
+  width: 8px;
+  height: 15px;
+  border-radius: 50%;
+  border-right: 2px solid #9c6254;
+}
+
+.mouth {
+  position: absolute;
+  top: 110px;
+  left: 46px;
+  width: 23px;
+  height: 8px;
+  border-bottom: 3px solid #8f3f43;
+  border-radius: 50%;
+}
+
+.neck {
+  position: absolute;
+  width: 38px;
+  height: 40px;
+  background: #d9a181;
+  top: 145px;
+  left: 56px;
+}
+
+.shoulders {
+  position: absolute;
+  width: 145px;
+  height: 60px;
+  background: linear-gradient(90deg,#34251c,#a17a40,#34251c);
+  top: 170px;
+  left: 2px;
+  border-radius: 50% 50% 15% 15%;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotateY(-5deg); }
+  50% { transform: translateY(-12px) rotateY(5deg); }
+}
+
+.status {
+  text-align: center;
+  color: #d7b66e;
+  margin: 0 0 15px;
+}
+
+.chat {
+  max-width: 650px;
+  margin: auto;
   padding: 15px;
 }
 
-.message {
+.messages {
+  height: 220px;
+  overflow-y: auto;
+  border: 1px solid #705426;
+  border-radius: 14px;
   padding: 12px;
-  margin: 10px 0;
+  background: #111;
+}
+
+.msg {
+  padding: 11px;
+  margin: 8px 0;
   border-radius: 12px;
   max-width: 85%;
   line-height: 1.5;
 }
 
 .bot {
-  background: #30304b;
-  margin-right: auto;
+  background: #292117;
+  color: #f5d58a;
 }
 
 .user {
-  background: #6745b5;
+  background: #60451e;
+  color: white;
   margin-left: auto;
 }
 
-.input-area {
+.controls {
   display: flex;
-  padding: 12px;
   gap: 8px;
+  margin-top: 12px;
 }
 
 input {
+  min-width: 0;
   flex: 1;
-  padding: 13px;
-  border: none;
+  padding: 14px;
+  background: #171717;
+  border: 1px solid #a17a40;
+  color: white;
   border-radius: 10px;
-  outline: none;
 }
 
 button {
+  background: linear-gradient(135deg,#d6ad59,#80551d);
+  color: black;
   border: none;
-  background: #9065e9;
-  color: white;
-  padding: 12px 17px;
   border-radius: 10px;
+  padding: 12px;
+  font-weight: bold;
   cursor: pointer;
+}
+
+.voice {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  font-size: 12px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="app">
-  <header>✨ Aaruhi AI</header>
+<header>
+  <h1>AARUHI AI</h1>
+  <p>YOUR PERSONAL AI ASSISTANT</p>
+</header>
 
-  <div id="chat">
-    <div class="message bot">
-      नमस्ते! ❤️ मैं आरुही हूँ।
-      बताइए, मैं आपकी क्या मदद कर सकती हूँ?
+<div class="avatar-area">
+  <div class="avatar">
+    <div class="hair"></div>
+    <div class="neck"></div>
+    <div class="face">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="nose"></div>
+      <div class="mouth"></div>
     </div>
-  </div>
-
-  <div class="input-area">
-    <input id="userInput"
-      type="text"
-      placeholder="कुछ लिखिए...">
-
-    <button onclick="sendMessage()">Send</button>
+    <div class="shoulders"></div>
   </div>
 </div>
 
+<div class="status" id="status">
+  Aaruhi is online ✨
+</div>
+
+<div class="chat">
+  <div class="messages" id="messages">
+    <div class="msg bot">
+      नमस्ते! मैं आरुही हूँ। आप मुझसे हिंदी या English में बात कर सकते हैं।
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="input" placeholder="आरुही से कुछ पूछिए..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <div class="voice">
+    <button onclick="startVoice()">🎤 बोलें</button>
+    <button onclick="stopVoice()">🔇 आवाज बंद</button>
+  </div>
+</div>
+
+<footer>
+  Aaruhi AI © 2026 | Made with ❤️
+</footer>
+
 <script>
+const messages = document.getElementById("messages");
+const input = document.getElementById("input");
+const statusText = document.getElementById("status");
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "msg " + type;
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "hi-IN";
+  speech.rate = 1;
+  speechSynthesis.speak(speech);
+}
+
+function getReply(text) {
+  const q = text.toLowerCase();
+
+  if (q.includes("hello") || q.includes("hi") ||
+      q.includes("नमस्ते")) {
+    return "नमस्ते! मैं आरुही हूँ। आज मैं आपकी क्या मदद कर सकती हूँ?";
+  }
+
+  if (q.includes("नाम") || q.includes("name")) {
+    return "मेरा नाम आरुही है। मैं आपकी AI Assistant हूँ।";
+  }
+
+  if (q.includes("कैसी") || q.includes("how are")) {
+    return "मैं बढ़िया हूँ! आप कैसे हैं?";
+  }
+
+  if (q.includes("समय") || q.includes("time")) {
+    return "अभी का समय है " +
+      new Date().toLocaleTimeString("hi-IN");
+  }
+
+  return "आपने पूछा: " + text +
+    "। मैं अभी Demo Mode में हूँ। असली AI जवाबों के लिए मेरा AI API कनेक्शन जोड़ना बाकी है।";
+}
+
 function sendMessage() {
-  const input = document.getElementById("userInput");
-  const chat = document.getElementById("chat");
+  const text = input.value.trim();
+  if (!text) return;
 
-  const message = input.value.trim();
-
-  if (!message) return;
-
-  chat.innerHTML += `
-    <div class="message user">${message}</div>
-  `;
-
+  addMessage(text, "user");
   input.value = "";
 
-  setTimeout(() => {
-    chat.innerHTML += `
-      <div class="message bot">
-        मैं आरुही हूँ ❤️
-        अभी मेरा AI दिमाग तैयार हो रहा है!
-      </div>
-    `;
+  const reply = getReply(text);
+  addMessage(reply, "bot");
+  speak(reply);
+}
 
-    chat.scrollTop = chat.scrollHeight;
-  }, 600);
+input.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") sendMessage();
+});
 
-  chat.scrollTop = chat.scrollHeight;
+let recognition;
+
+function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice recognition के लिए Chrome इस्तेमाल करें।");
+    return;
+  }
+
+  recognition = new SpeechRecognition();
+  recognition.lang = "hi-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    statusText.textContent = "आरुही सुन रही है... 🎤";
+  };
+
+  recognition.onresult = (event) => {
+    input.value = event.results[0][0].transcript;
+    sendMessage();
+  };
+
+  recognition.onerror = () => {
+    statusText.textContent = "Voice में समस्या हुई।";
+  };
+
+  recognition.onend = () => {
+    statusText.textContent = "Aaruhi is online ✨";
+  };
+
+  recognition.start();
+}
+
+function stopVoice() {
+  if (recognition) recognition.stop();
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  statusText.textContent = "Aaruhi is online ✨";
 }
 </script>
 
