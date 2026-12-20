@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aaruhi AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:#f5d58a;
+ font-family:Arial,sans-serif
+}
+header{
+ text-align:center;padding:22px;
+ border-bottom:1px solid #8c682b
+}
+header h1{margin:0;font-size:32px;letter-spacing:3px}
+header p{color:#aaa;font-size:12px}
+.avatar-area{
+ height:280px;display:flex;
+ align-items:center;justify-content:center;
+ perspective:800px
+}
+.avatar{
+ width:150px;height:190px;position:relative;
+ animation:float 3s infinite ease-in-out
+}
+.hair{
+ position:absolute;width:150px;height:170px;
+ background:#21140f;border-radius:48% 48% 38% 38%;
+ box-shadow:0 0 25px #b58a3b
+}
+.face{
+ position:absolute;width:115px;height:145px;
+ background:linear-gradient(120deg,#f5c9a5,#c98e70);
+ border-radius:48%;top:25px;left:18px
+}
+.eye{
+ position:absolute;top:65px;width:12px;height:7px;
+ background:#24130e;border-radius:50%
+}
+.left{left:27px}.right{right:27px}
+.nose{
+ position:absolute;top:78px;left:54px;
+ width:8px;height:15px;border-right:2px solid #9c6254
+}
+.mouth{
+ position:absolute;top:110px;left:46px;
+ width:23px;height:8px;
+ border-bottom:3px solid #8f3f43;border-radius:50%
+}
+.neck{
+ position:absolute;width:38px;height:40px;
+ background:#d9a181;top:145px;left:56px
+}
+.shoulders{
+ position:absolute;width:145px;height:60px;
+ background:linear-gradient(90deg,#34251c,#a17a40,#34251c);
+ top:170px;left:2px;border-radius:50% 50% 15% 15%
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotateY(-5deg)}
+ 50%{transform:translateY(-12px) rotateY(5deg)}
+}
+.status{text-align:center;color:#d7b66e}
+.chat{max-width:650px;margin:auto;padding:15px}
+.messages{
+ height:220px;overflow-y:auto;border:1px solid #705426;
+ border-radius:14px;padding:12px;background:#111
+}
+.msg{padding:11px;margin:8px 0;border-radius:12px;max-width:85%}
+.bot{background:#292117;color:#f5d58a}
+.user{background:#60451e;color:white;margin-left:auto}
+.controls{display:flex;gap:8px;margin-top:12px}
+input{
+ min-width:0;flex:1;padding:14px;background:#171717;
+ border:1px solid #a17a40;color:white;border-radius:10px
+}
+button{
+ background:linear-gradient(135deg,#d6ad59,#80551d);
+ color:black;border:0;border-radius:10px;
+ padding:12px;font-weight:bold
+}
+.voice{display:flex;justify-content:center;gap:12px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>AARUHI AI</h1>
+<p>YOUR PERSONAL AI ASSISTANT</p>
+</header>
+
+<div class="avatar-area">
+<div class="avatar">
+<div class="hair"></div>
+<div class="neck"></div>
+<div class="face">
+<div class="eye left"></div>
+<div class="eye right"></div>
+<div class="nose"></div>
+<div class="mouth"></div>
+</div>
+<div class="shoulders"></div>
+</div>
+</div>
+
+<div class="status" id="status">Aaruhi is online ✨</div>
+
+<div class="chat">
+<div class="messages" id="messages">
+<div class="msg bot">
+नमस्ते! मैं आरुही हूँ। आप मुझसे हिंदी या English में बात कर सकते हैं।
+</div>
+</div>
+
+<div class="controls">
+<input id="input" placeholder="आरुही से कुछ पूछिए...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<div class="voice">
+<button onclick="startVoice()">🎤 बोलें</button>
+<button onclick="stopVoice()">🔇 आवाज बंद</button>
+</div>
+</div>
+
+<footer>Aaruhi AI © 2026</footer>
+
+<script>
+const messages=document.getElementById("messages");
+const input=document.getElementById("input");
+const statusText=document.getElementById("status");
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ messages.appendChild(div);
+ messages.scrollTop=messages.scrollHeight;
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const s=new SpeechSynthesisUtterance(text);
+ s.lang="hi-IN";
+ speechSynthesis.speak(s);
+}
+
+function getReply(text){
+ const q=text.toLowerCase();
+ if(q.includes("hello")||q.includes("hi")||q.includes("नमस्ते"))
+ return "नमस्ते! मैं आरुही हूँ। आज आपकी क्या मदद कर सकती हूँ?";
+ if(q.includes("नाम")||q.includes("name"))
+ return "मेरा नाम आरुही है।";
+ if(q.includes("कैसी")||q.includes("how are"))
+ return "मैं बढ़िया हूँ! आप कैसे हैं?";
+ if(q.includes("समय")||q.includes("time"))
+ return "अभी समय है "+new Date().toLocaleTimeString("hi-IN");
+ return "आपने पूछा: "+text+"। मैं अभी Demo Mode में हूँ। असली AI जवाबों के लिए API कनेक्शन जोड़ना बाकी है।";
+}
+
+function sendMessage(){
+ const text=input.value.trim();
+ if(!text)return;
+ addMessage(text,"user");
+ input.value="";
+ const reply=getReply(text);
+ addMessage(reply,"bot");
+ speak(reply);
+}
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+
+let recognition;
+
+function startVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert("Voice के लिए Chrome इस्तेमाल करें।");return;}
+ recognition=new SR();
+ recognition.lang="hi-IN";
+ recognition.onstart=()=>statusText.textContent="आरुही सुन रही है... 🎤";
+ recognition.onresult=e=>{
+ input.value=e.results[0][0].transcript;
+ sendMessage();
+ };
+ recognition.onend=()=>statusText.textContent="Aaruhi is online ✨";
+ recognition.start();
+}
+
+function stopVoice(){
+ if(recognition)recognition.stop();
+ speechSynthesis.cancel();
+ statusText.textContent="Aaruhi is online ✨";
+}
+</script>
+</body>
+</html>
